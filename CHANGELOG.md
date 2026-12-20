@@ -26,7 +26,9 @@ Needs Den: 1.0.0 or later (Den MAJOR 1).
 
 ### Security
 
-- Bumped `golang.org/x/crypto` to v0.59.0 (GO-2026-5932 / openpgp).
+- Backend builds use Go 1.27.5. Go 1.27.4 is affected by standard-library issues fixed in 1.27.5 (`encoding/json`, `mime/multipart`, `net/http`). Building from source needs Go 1.27.5 or newer.
+- Bumped `golang.org/x/net` to v0.64.0 (CVE-2026-97044, CVE-2026-97047). That release also moves `golang.org/x/crypto` to v0.60.0.
+- Bumped `golang.org/x/crypto` to v0.60.0 (GO-2026-5932 / openpgp was fixed in v0.59.0).
 - Dockerfiles declare `HEALTHCHECK`: backends probe `/livez` via
   `<binary> healthcheck` (distroless has no curl); frontends use `wget` on
   `:8080`.

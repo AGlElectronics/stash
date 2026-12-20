@@ -4,8 +4,7 @@
 
 /*
  * Default semantic theme (standalone overlay may mirror an org palette via
- * /brand.json and BrandProvider CSS variables). See frontend-style-guide.md
- * for the standalone brand.json defaults.
+ * /brand.json and BrandProvider CSS variables).
  * Semantic tokens follow the shadcn HSL-components convention so Tailwind
  * classes like bg-primary / text-muted-foreground keep working everywhere.
  */

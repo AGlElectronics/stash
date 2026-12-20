@@ -6,24 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-20
+
+Needs Den: 1.0.0 or later (Den MAJOR 1).
+
+### Added
+
+- `GET /api/internal/stats` returns item and location counts for Stats.
+  The caller sends `Authorization: Bearer` with `STATS_PULL_TOKEN`. An empty
+  token turns the route off (`404`). See
+  [Stats pull](https://aglelectronics.github.io/con-services/modules/stash/api/#get-apiinternalstats).
+- `GET /livez` and `GET /readyz` on the backend. `/livez` answers while the
+  process is running. `/readyz` answers `200` only when the database
+  responds. The image health check calls `/livez`.
+- Dev-only Telegram **catch-all** (Compose): with `TELEGRAM_DEV_CATCHALL_CHAT_ID`
+  (and optional topic id) under `APP_ENV=development`, notices are also
+  posted to one test chat prefixed with the intended recipient. Email still
+  goes to Mailpit. Not used in production.
+
 ### Security
 
 - Bumped `golang.org/x/crypto` to v0.59.0 (GO-2026-5932 / openpgp).
 - Dockerfiles declare `HEALTHCHECK`: backends probe `/livez` via
   `<binary> healthcheck` (distroless has no curl); frontends use `wget` on
   `:8080`.
-
-- Frontend nginx base image moved to `nginx/nginx-unprivileged:1.30.7-alpine` (fixes nginx CRITICAL/HIGH CVEs including CVE-2026-121810; old `nginxinc/` registry no longer publishes 1.30.7).
-
+- Frontend nginx base image moved to `nginx/nginx-unprivileged:1.30.7-alpine`
+  (fixes nginx CRITICAL/HIGH CVEs including CVE-2026-121810; old `nginxinc/`
+  registry no longer publishes 1.30.7).
 - `STATS_PULL_TOKEN`, when set, must be at least 32 characters (same bar as
   HR service tokens). Empty still disables the internal stats route.
 
-### Added
+### Fixed
 
-- Dev-only Telegram **catch-all** (Compose): with `TELEGRAM_DEV_CATCHALL_CHAT_ID`
-  (and optional topic id) under `APP_ENV=development`, notices are also
-  posted to one test chat prefixed with the intended recipient. Email still
-  goes to Mailpit. Not used in production.
+- The backend now serves `/livez`, which the 1.1 image health check calls.
+
+### Removed
+
+- The unused frontend style guide. Branding comes from the brand pack or
+  from Den after pairing.
+- The Awoostria corporate identity PDF. It is not part of Stash.
+
+### Changed
+
+- Helm chart `deploy/charts/stash` is `1.1.0` and pulls images `1.1.0-1`.
+  Released with the tag `stash/v1.1.0` after the images are published.
 
 ## [1.0.0] - 2026-11-12
 

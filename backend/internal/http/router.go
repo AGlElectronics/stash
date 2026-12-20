@@ -39,7 +39,7 @@ type Deps struct {
 }
 
 // NewRouter wires the chi router with middleware, CORS and routes.
-// Version is exposed via /api/health.
+// Version is exposed via /api/health and /livez.
 func NewRouter(deps Deps, version string) http.Handler {
 	r := chi.NewRouter()
 	authCfg := deps.Config.Auth()
@@ -71,6 +71,9 @@ func NewRouter(deps Deps, version string) http.Handler {
 	r.Use(authCfg.CORS(authbase.CORSOptions{AllowedOrigins: deps.Config.CORSAllowedOrigins}))
 
 	health := newHealthHandler(deps.Pool, version)
+	// Outside /api so a Den pairing lock cannot hide the process probe.
+	r.Get("/livez", health.livez)
+	r.Get("/readyz", health.readyz)
 	resolver := auth.NewResolver(deps.Pool, deps.Access, deps.Config.GroupMatch)
 	authMW := auth.Middleware(deps.Config, resolver, deps.OIDCVerifier)
 

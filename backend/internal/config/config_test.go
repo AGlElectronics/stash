@@ -70,9 +70,22 @@ func TestSafeDefaults(t *testing.T) {
 			t.Fatalf("cfg %+v, err %v", cfg, err)
 		}
 	})
-	t.Run("den key required in production", func(t *testing.T) {
+	t.Run("standalone production accepts no den key", func(t *testing.T) {
 		clear(t)
 		oidc(t)
+		t.Setenv("DEN_MODE", "standalone")
+		cfg, err := Load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !cfg.DenConfig("1.1.1").KeylessStandalone() {
+			t.Fatal("expected keyless standalone mode")
+		}
+	})
+	t.Run("den key required in production den-required mode", func(t *testing.T) {
+		clear(t)
+		oidc(t)
+		t.Setenv("DEN_MODE", "required")
 		if _, err := Load(); err == nil || !strings.Contains(err.Error(), "DEN_LINK_ENCRYPTION_KEY") {
 			t.Fatalf("want the DEN_LINK_ENCRYPTION_KEY refusal, got %v", err)
 		}

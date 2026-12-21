@@ -103,11 +103,15 @@ func Run(ctx context.Context, logger zerolog.Logger) error {
 		logger.Info().Msg("no access config file set; using built-in role catalog")
 	}
 
-	den, err := denlink.Open(pool, cfg.DenConfig(Version), logger)
+	denCfg := cfg.DenConfig(Version)
+	den, err := denlink.Open(pool, denCfg, logger)
 	if err != nil {
 		return fmt.Errorf("den link: %w", err)
 	}
 	if err := den.Restore(ctx); err != nil {
+		if denCfg.KeylessStandalone() {
+			return fmt.Errorf("verify unpaired standalone mode: %w", err)
+		}
 		logger.Warn().Err(err).Msg("den link: load failed")
 	}
 	go den.Run(ctx)

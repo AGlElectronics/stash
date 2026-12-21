@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-21
+
+Needs Den: 1.0.0 or later (Den MAJOR 1).
+
+### Fixed
+
+- Production Stash can start without `DEN_LINK_ENCRYPTION_KEY` when it runs
+  standalone and has no stored Den pairing. Add the key to your secret
+  manager and restart before pairing. Existing Den credentials still require
+  the key, even in standalone mode.
+- The Stash Helm chart allows the key to be omitted for unpaired standalone
+  installations. Chart `1.1.1` uses images `1.1.1-1`.
+
 ## [1.1.0] - 2026-12-20
 
 Needs Den: 1.0.0 or later (Den MAJOR 1).
